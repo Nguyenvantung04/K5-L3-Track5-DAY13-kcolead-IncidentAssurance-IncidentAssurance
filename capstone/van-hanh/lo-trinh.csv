@@ -1,5 +1,9 @@
 quy,viec,chu,ket_qua_do_duoc,kpi_lien_quan
-Q1,…,…,…,…
-Q2,…,…,…,…
-Q3,…,…,…,…
-Q4,…,…,…,…
+Q1,"Khóa quy trình phê duyệt thay đổi cấu hình A06 theo cổng có mã băm và kiểm tra quyền truy xuất trước khi trả ngữ cảnh",RR_AI,"100% thay đổi cấu hình A06 có phê duyệt và mã băm; 0 lượt đọc hồ sơ ngoài quyền trong 30 ngày liên tiếp",Cấu hình A06 có phê duyệt
+Q1,"Đàm phán và ký phụ lục SLA sự cố, cấm dùng dữ liệu huấn luyện và báo trước 14 ngày khi đổi mô hình với NovaLM",PHAP_CHE,"100% hợp đồng AI trọng yếu có phụ lục SLA xác nhận sự cố trong 4 giờ trước ngày 31/03/2027",Xác nhận từ NovaLM đúng hạn
+Q2,"Tự động hóa bộ quét PII tiếng Việt, kho che theo phiên và bộ câu kiểm hồi quy trước phát hành cho A06",AN_NINH,"100% bản phát hành A06 qua bộ kiểm hồi quy (4/4 hữu ích, 8/8 chặn tấn công); giảm 50% lỗi sót PII",Hồi quy trước phát hành A06
+Q2,"Diễn tập sự cố dữ liệu và AI mức 1 có đo thời gian khoanh vùng và diễn tập thông báo 72 giờ",CHU_HT,"Hoàn thành 1 buổi diễn tập toàn đội với thời gian tạm dừng A06 ≤ 15 phút và hồ sơ thông báo 72 giờ đạt chuẩn",Thời gian tạm dừng A06
+Q3,"Triển khai giám sát tự động PSI đầu vào, tỷ lệ khớp và kiểm định công bằng theo giới cho DriverFast",RR_AI,"100% lô chạy hằng ngày có báo cáo PSI (< 0,25) và tỷ số duyệt theo giới (> 0,80)",PSI đầu vào DriverFast
+Q3,"Chuẩn hóa niêm phong nhật ký bằng chuỗi băm/Merkle và lưu bản kiểm chứng độc lập hằng tuần",AN_NINH,"100% nhật ký A06 được niêm phong hằng ngày với 0 lỗi sai lệch khi đối chiếu",Truy xuất hồ sơ sai quyền A06
+Q4,"Kiểm toán nội bộ độc lập toàn bộ 7 hệ thống AI chính thức theo khung NIST AI RMF và ISO/IEC 42001",DPO,"Hoàn thành kiểm toán 7/7 hệ thống AI và đóng 100% kiến nghị mức cao trước 31/12/2027",Khoanh vùng sự cố chất lượng theo SLA
+Q4,"Rà soát tổng kết cuối năm và trình Ủy ban Quản trị AI nâng chuẩn trưởng thành lên mức 3",RR_AI,"Đạt mức trưởng thành 3 trên 5 tiêu chí đánh giá và duyệt kế hoạch năm tiếp theo trước 31/12/2027",Tỷ số tỷ lệ duyệt giữa nhóm giới DriverFast

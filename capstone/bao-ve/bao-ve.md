@@ -24,7 +24,7 @@
 
 ## 3. Slide và quyết định cần ký
 
-- Slide (file trong `capstone/bao-ve/` hoặc link xem được không cần đăng nhập): (bổ sung link/file slide v1 của nhóm trước 12:00)
+- Slide (file trong `capstone/bao-ve/` hoặc link xem được không cần đăng nhập): `capstone/bao-ve/slide-bao-ve-v1.md` (bản Markdown 6 slide theo kịch bản 7 phút)
 - Quyết định nhóm xin lãnh đạo CaseCo ký hôm nay (một câu, có người ký, có hạn): Đề nghị Tổng Giám đốc và Chủ tịch Ủy ban Quản trị AI ký ban hành Sổ tay sự cố AI v1, áp dụng cơ chế một Chỉ huy sự cố (`AN_NINH`) và yêu cầu đàm phán phụ lục SLA sự cố 4 giờ với nhà cung cấp NovaLM trước ngày 31/01/2027.
 - Câu trả lời đã chuẩn bị cho ba câu hỏi chung:
   - Ai chịu trách nhiệm khi trợ lý làm lộ dữ liệu lần nữa: Về pháp lý trước cơ quan quản lý và khách hàng là **CaseCo** (bên kiểm soát dữ liệu); trong nội bộ, Chủ hệ thống (`CHU_HT`, Giám đốc CSKH) chịu trách nhiệm giải trình về Trợ lý CaseCo, `AN_NINH` chịu trách nhiệm chỉ huy khoanh vùng kỹ thuật, `DPO` chịu trách nhiệm đánh giá và thông báo 72 giờ — không đẩy trách nhiệm cho `NHOM_PT` hay `NCC`.
