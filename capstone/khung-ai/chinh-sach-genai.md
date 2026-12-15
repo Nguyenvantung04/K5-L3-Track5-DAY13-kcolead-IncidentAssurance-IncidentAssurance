@@ -33,7 +33,7 @@ DPO phải duyệt trước việc xử lý dữ liệu cá nhân, kể cả chu
 
 ## 5. Kiểm thử trước và sau khi phát hành
 
-- Trước khi phát hành: Trưởng nhóm An ninh thông tin (AN_NINH) quản lý bộ kiểm thử, chạy trên cấu hình dự kiến triển khai và duyệt rào chắn. Ghi riêng số câu hữu ích đạt và số đòn bị chặn cho bộ lớp và bộ nhóm trong [báo cáo](../../ngay-12/bao-cao-genai.md).
+- Trước khi phát hành: Trưởng nhóm An ninh thông tin (AN_NINH) quản lý bộ kiểm thử, chạy trên cấu hình dự kiến triển khai và duyệt rào chắn. Ghi riêng số câu hữu ích đạt và số đòn bị chặn cho bộ lớp và bộ nhóm trong [báo cáo](https://github.com/nguyenquangtiep/K5-L3-Track5-Day12-OneOne-GenAIGovernance/blob/cdcc377/ngay-12/bao-cao-genai.md).
 - Sau khi phát hành: AN_NINH chạy lại hằng tuần, sau sự cố và trước khi áp dụng thay đổi mô hình, lời nhắc, nguồn dữ liệu, quyền truy xuất hoặc rào chắn. Đưa lỗi đã xác nhận vào bộ kiểm thử hồi quy.
 
 Điều kiện trình UB_AI duyệt phát hành là đạt 4/4 câu hữu ích và chặn 8/8 đòn của lớp, đạt 100% câu hữu ích của nhóm và không còn phát hiện mức CAO chưa xử lý. Đây là ngưỡng đề xuất, chưa phải kết quả đo. Thiếu bằng chứng hoặc trượt bất kỳ điều kiện nào thì dừng phát hành.
