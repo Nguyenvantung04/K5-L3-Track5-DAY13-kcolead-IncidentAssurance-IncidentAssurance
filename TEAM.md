@@ -62,8 +62,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @NguyenQuangDao
 
-- Việc đã làm: (cập nhật sau khi hoàn thành phần việc)
-- Điều học được: (cập nhật sau khi hoàn thành phần việc)
+- Việc đã làm: Triển khai kho che dữ liệu theo phiên và bộ chấm độ đầy đủ ML-BOM cho Trợ lý CaseCo; kiểm riêng Bài B và E.
+- Điều học được: Cách ly thẻ không thay thế xác thực phiên; mục chưa có bằng chứng trong BOM phải ghi rõ là chưa biết, thay vì suy ra từ mã phiên bản cấu hình.
 
 ### @uscalurn
 

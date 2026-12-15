@@ -1,37 +1,142 @@
 {
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "",
-    "component": {"type": "application", "name": "Trợ lý CaseCo", "version": ""}
+    "timestamp": "2026-12-15T04:34:09Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "A06",
+      "name": "Trợ lý CaseCo",
+      "version": "KHONG_RO",
+      "description": "Hồ sơ học tập giả lập A06 (capstone/khung-ai/danh-muc-ai.csv). Mốc c6 là cấu hình tham chiếu, không xác nhận bản đang chạy. SHA-256 chỉ áp dụng cho các tệp của bài lab."
+    }
   },
   "components": [
     {
       "type": "machine-learning-model",
       "bom-ref": "novalm",
       "name": "NovaLM",
-      "version": "",
-      "supplier": {"name": ""},
+      "version": "KHONG_RO",
+      "supplier": {
+        "name": "NovaLM"
+      },
+      "description": "Mô hình ngôn ngữ thuê qua API. Nguồn: du-lieu/hop-dong-mau.md, Điều 1, 4, 7, 10. Không lấy mã cấu hình của CaseCo làm phiên bản mô hình.",
       "modelCard": {
         "modelParameters": {
-          "approach": {"type": ""},
-          "task": "",
-          "architectureFamily": "",
+          "task": "Sinh văn bản trả lời câu hỏi dựa trên tài liệu cung cấp.",
+          "architectureFamily": "KHONG_RO",
           "datasets": [],
-          "inputs": [],
-          "outputs": []
+          "inputs": [
+            {
+              "format": "text"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "text"
+            }
+          ]
         },
-        "quantitativeAnalysis": {"performanceMetrics": []},
+        "quantitativeAnalysis": {
+          "performanceMetrics": []
+        },
         "considerations": {
-          "users": [],
-          "useCases": [],
-          "technicalLimitations": [],
-          "ethicalConsiderations": [],
+          "users": [
+            "Khách hàng sử dụng Trợ lý CaseCo (A06)."
+          ],
+          "useCases": [
+            "Hỗ trợ khách về chuyến đi, giá cước, hủy chuyến và hoàn tiền theo du-lieu/loi-nhac.txt."
+          ],
+          "technicalLimitations": [
+            "Nhà cung cấp không bảo đảm đầu ra chính xác (Điều 7). Khi thiếu căn cứ, trợ lý phải chuyển cho nhân viên."
+          ],
+          "ethicalConsiderations": [
+            {
+              "name": "Tiết lộ dữ liệu của khách khác trong câu trả lời.",
+              "mitigationStrategy": "Giới hạn truy xuất theo quyền và che dữ liệu cá nhân, theo cấu hình tham chiếu c6."
+            }
+          ],
           "fairnessAssessments": []
-        }
+        },
+        "properties": [
+          {
+            "name": "caseco:approach.type",
+            "value": "KHONG_RO"
+          },
+          {
+            "name": "caseco:datasets",
+            "value": "KHONG_RO"
+          },
+          {
+            "name": "caseco:performanceMetrics",
+            "value": "KHONG_RO"
+          },
+          {
+            "name": "caseco:fairnessAssessments",
+            "value": "KHONG_RO"
+          },
+          {
+            "name": "caseco:schema-note",
+            "value": "Các mảng trống biểu thị chưa có bằng chứng. approach.type chỉ nhận giá trị liệt kê trong CycloneDX 1.6 nên không điền khi chưa biết. Dấu KHONG_RO trong properties không được tính điểm."
+          }
+        ]
       }
+    },
+    {
+      "type": "file",
+      "bom-ref": "caseco-prompt",
+      "name": "du-lieu/loi-nhac.txt",
+      "description": "Lời nhắc hệ thống của Trợ lý CaseCo.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "22e729ad47d86347c1d0342d4877e7beccede7779042abc462bb44a49b708832"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "caseco-kb",
+      "name": "du-lieu/kho-tri-thuc.csv",
+      "description": "Kho tham chiếu lúc trả lời, không phải bằng chứng về dữ liệu huấn luyện của NovaLM.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1bb99b736f2254e3743de148921ebea1f517d18044f4036f0113a03176831d5c"
+        }
+      ],
+      "data": [
+        {
+          "type": "dataset",
+          "name": "Kho tri thức CaseCo"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "caseco-c6",
+      "name": "du-lieu/cau-hinh-c6.txt",
+      "description": "Cấu hình tham chiếu đã được duyệt, đối chiếu TD-05 trong du-lieu/nhat-ky-thay-doi.csv.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30d065c0ec60a699c38949d30b98f4f74879e7f9755e7ff8faccb4ccf8968e3e"
+        }
+      ],
+      "version": "c6"
     }
   ],
-  "dependencies": []
+  "dependencies": [
+    {
+      "ref": "A06",
+      "dependsOn": [
+        "novalm",
+        "caseco-prompt",
+        "caseco-kb",
+        "caseco-c6"
+      ]
+    }
+  ]
 }

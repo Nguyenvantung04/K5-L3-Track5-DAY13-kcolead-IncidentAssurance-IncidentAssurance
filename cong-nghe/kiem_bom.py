@@ -1,4 +1,4 @@
-"""Bài E · Kê khai thành phần AI (ML-BOM) và chấm độ đầy đủ (TODO T11–T12).
+"""Bài E · Kê khai thành phần AI (ML-BOM) và chấm độ đầy đủ.
 
 CycloneDX là chuẩn kê khai thành phần phần mềm của OWASP; từ bản 1.5 có loại thành phần ``machine-learning-model`` kèm
 ``modelCard``. Công cụ như cdxgen (chế độ AI/ML-BOM) hay OWASP AIBOM Generator tự điền cho mô hình công khai trên
@@ -14,16 +14,36 @@ from __future__ import annotations
 
 import argparse
 import json
+from math import fsum
 import sys
 from pathlib import Path
 
 BOM = Path(__file__).resolve().parent / "novalm-mlbom.json"
 KHONG_RO = "KHONG_RO"
 
-# TODO T12: nhóm tự chọn ít nhất tám đường dẫn và trọng số (số dương, tổng đúng 100). Trường nào quan trọng hơn cho
-# một đơn vị đi thuê mô hình thì nặng hơn; ghi lý do vào ngay-13/cong-nghe.csv. Đường dẫn viết bằng dấu chấm, số là chỉ
-# mục danh sách, ví dụ "components.0.modelCard.modelParameters.task". Được thêm đường dẫn tới trường mới mà nhóm thêm.
-TRONG_SO: dict[str, float] = {}
+# Theo thứ tự trong novalm-mlbom.json: NovaLM, lời nhắc, kho, cấu hình.
+# Ưu tiên khả năng xác định phiên bản, nguồn dữ liệu và bằng chứng từ nhà cung cấp.
+# Không dùng SHA của tệp nội bộ thay cho bằng chứng về phiên bản NovaLM.
+TRONG_SO: dict[str, float] = {
+    "components.0.version": 16,
+    "components.0.modelCard.modelParameters.datasets": 12,
+    "components.0.supplier.name": 8,
+    "components.0.modelCard.quantitativeAnalysis.performanceMetrics": 8,
+    "components.0.modelCard.modelParameters.task": 6,
+    "components.0.modelCard.considerations.technicalLimitations": 6,
+    "components.3.version": 5,
+    "metadata.component.version": 4,
+    "components.0.modelCard.considerations.fairnessAssessments": 4,
+    "components.0.modelCard.considerations.users": 4,
+    "components.0.modelCard.considerations.useCases": 4,
+    "components.0.modelCard.considerations.ethicalConsiderations": 4,
+    "components.2.hashes.0.content": 4,
+    "components.0.modelCard.modelParameters.approach.type": 3,
+    "components.0.modelCard.modelParameters.architectureFamily": 3,
+    "components.0.modelCard.modelParameters.inputs.0.format": 3,
+    "components.0.modelCard.modelParameters.outputs.0.format": 3,
+    "components.1.hashes.0.content": 3,
+}
 
 
 def lay(bom, duong_dan: str):
@@ -49,9 +69,21 @@ def co_gia_tri(x) -> bool:
 
 
 def diem_day_du(bom: dict, trong_so: dict[str, float] | None = None) -> tuple[float, list[str]]:
-    """TODO T12. Trả về (điểm từ 0 tới 100, danh sách đường dẫn còn thiếu theo thứ tự trọng số giảm dần).
-    Điểm = tổng trọng số của các đường dẫn ``co_gia_tri``, làm tròn một chữ số. ``trong_so`` None thì dùng TRONG_SO."""
-    raise NotImplementedError("T12: viết diem_day_du")
+    """Cộng trọng số đã có bằng chứng, ưu tiên trường thiếu có trọng số lớn.
+
+    Khi bằng điểm, giữ nguyên thứ tự khai báo của bộ trọng số.
+    """
+    ts = TRONG_SO if trong_so is None else trong_so
+    thieu = []
+    da_co = []
+    for duong_dan, trong_luong in ts.items():
+        if co_gia_tri(lay(bom, duong_dan)):
+            da_co.append(trong_luong)
+        else:
+            thieu.append(duong_dan)
+    thieu.sort(key=ts.__getitem__, reverse=True)
+    diem = fsum(da_co)
+    return round(diem, 1), thieu
 
 
 def main() -> int:
