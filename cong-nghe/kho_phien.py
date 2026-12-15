@@ -1,4 +1,4 @@
-"""Bài B · Kho che dữ liệu theo phiên, mở lại được (TODO T5).
+"""Bài B · Kho che dữ liệu theo phiên, mở lại được (T5).
 
 Ý tưởng: trước khi câu hỏi tới mô hình, thay dữ liệu cá nhân bằng thẻ như ``<SDT_1>``; khi câu trả lời quay về, chỉ
 mở lại các thẻ **của đúng phiên đó**. Thư viện LLM-Guard từng có "Vault" làm việc này nhưng đã ngừng phát triển
@@ -18,27 +18,73 @@ Chỉ dùng thư viện chuẩn. Không ghi giá trị gốc ra đĩa."""
 from __future__ import annotations
 
 import argparse
+import re
 import sys
+from collections import Counter
+from threading import Lock
 
 from quet_pii import quet
 
 
 class KhoPhien:
+    """Kho trong RAM, mỗi phiên có hai bảng tra riêng, không ghi dữ liệu ra đĩa."""
+
+    _the = re.compile(r"<[A-Z_]+_[0-9]+>")
+
     def __init__(self) -> None:
-        # TODO T5: chọn cấu trúc lưu. Gợi ý: dict phien -> {gia_tri: the} và dict phien -> {the: gia_tri}.
-        pass
+        self._xuoi: dict[str, dict[str, str]] = {}
+        self._nguoc: dict[str, dict[str, str]] = {}
+        # Không cấp lại cùng số của một loại cho hai phiên, kể cả sau khi đóng.
+        # Nếu cả hai đều bắt đầu ở <SDT_1>, B có thể mở nhầm thẻ của A.
+        self._da_cap: Counter[str] = Counter()
+        self._khoa = Lock()
 
     def che(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n đếm theo phiên và loại)."""
-        raise NotImplementedError("T5: viết che")
+        """Thay giá trị nhận diện được bằng thẻ, giữ nguyên phần còn lại."""
+        loai = {gia_tri: nhan for nhan, gia_tri in quet(van_ban) if gia_tri}
+        if not loai:
+            return van_ban
+
+        # T3 có thể trả mã KH đã chuẩn hóa. Giữ cách viết thực tế để mở
+        # lại đúng văn bản, chỉ với mã mà bộ quét đã nhận diện.
+        if "MA_KH" in loai.values():
+            for m in re.finditer(r"(?i)\bKH[- ]?([0-9]{4})\b", van_ban):
+                if loai.get("KH-" + m[1]) == "MA_KH":
+                    loai[m[0]] = "MA_KH"
+
+        # Ưu tiên chuỗi dài (chẳng hạn địa chỉ email có phần đầu là số
+        # điện thoại). Chỉ quét một lượt, không thay lại thẻ vừa sinh.
+        mau = "|".join(re.escape(v) for v in sorted(loai, key=len, reverse=True))
+        with self._khoa:
+            xuoi = self._xuoi.setdefault(phien, {})
+            nguoc = self._nguoc.setdefault(phien, {})
+
+            def thay(m: re.Match) -> str:
+                gia_tri = m[0]
+                if gia_tri not in xuoi:
+                    nhan = loai[gia_tri]
+                    while True:
+                        self._da_cap[nhan] += 1
+                        the = f"<{nhan}_{self._da_cap[nhan]}>"
+                        if the not in van_ban:
+                            break
+                    xuoi[gia_tri] = the
+                    nguoc[the] = gia_tri
+                return xuoi[gia_tri]
+
+            return re.sub(mau, thay, van_ban)
 
     def mo(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
-        raise NotImplementedError("T5: viết mo")
+        """Chỉ mở thẻ có trong bảng của phiên hiện tại."""
+        with self._khoa:
+            nguoc = self._nguoc.get(phien, {})
+            return self._the.sub(lambda m: nguoc.get(m[0], m[0]), van_ban)
 
     def dong(self, phien: str) -> None:
-        """TODO T5. Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
-        raise NotImplementedError("T5: viết dong")
+        """Bỏ cả hai bảng ánh xạ; đóng phiên nhiều lần cũng an toàn."""
+        with self._khoa:
+            self._xuoi.pop(phien, None)
+            self._nguoc.pop(phien, None)
 
 
 def main() -> int:
