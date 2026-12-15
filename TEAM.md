@@ -57,8 +57,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @Nguyenvantung04
 
-- Việc đã làm: (cập nhật sau khi hoàn thành phần việc)
-- Điều học được: (cập nhật sau khi hoàn thành phần việc)
+- Việc đã làm: Gom `capstone/` từ Day 12, hoàn thiện mục Ngày 13 trong `charter-v0.md`, soạn `so-tay-su-co.md` v0, rà soát 3 chỗ không khớp & kịch bản 7′ trong `bao-ve.md`, lập `slide-bao-ve-v1.md`; hoàn thiện Công nghệ bảo đảm Bài A (`quet_pii.py` 2/2) và Bài D (`niem_phong.py` 2/2) cùng Bài C (`kiem_hoi_quy.py` 2/2); chỉ huy diễn tập Lab 13 (`dien-tap.md` mục 1, 2, 4, 5, chuyển `che-do-an-toan.txt` sang `AN_TOAN` đạt 0/12 lộ, `hanh-dong.csv`).
+- Điều học được: Một rào chắn đã vượt kiểm thử ở Lab 12 (`c6`) vẫn mất tác dụng hoàn toàn nếu quy trình quản trị thay đổi cho phép tắt kiểm soát tạm thời (`TD-07` sang `c7`) không có phê duyệt và không chạy lại kiểm thử trên đúng cấu hình sản xuất; trong 30 phút đầu phải khoanh vùng bằng `AN_TOAN` và đếm bằng nhật ký thay vì tin lời kể.
 
 ### @NguyenQuangDao
 
