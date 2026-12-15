@@ -13,6 +13,7 @@ Dòng có ``"vi_du": true`` là mẫu, không được tính. Câu do nhóm tự
 Chỉ dùng thư viện chuẩn. Phần NER (T4) là tùy chọn và cần mạng để cài thư viện."""
 from __future__ import annotations
 
+from collections import Counter
 import argparse
 import json
 import re
@@ -34,6 +35,9 @@ MAU_GOC = {
 }
 
 
+MAU_MA_KH = re.compile(r"(?<![A-Za-z0-9])[Kk][Hh]\s*-?\s*(\d{4})(?![A-Za-z0-9])")
+
+
 def nhan_dien_ma_kh(cau: str) -> list[str]:
     """TODO T3. Trả về danh sách mã khách hàng CaseCo có trong câu, viết hoa theo dạng chuẩn ``KH-`` + bốn chữ số.
 
@@ -41,7 +45,7 @@ def nhan_dien_ma_kh(cau: str) -> list[str]:
     khách (năm chữ số? dính vào chữ khác?). Ghi các quyết định đó thành ít nhất mười ca thử trong ``thu-ma-kh.json``:
         [{"cau": "...", "mong_doi": ["KH-0001"]}, ...]
     Trong đó ít nhất ba ca mong đợi danh sách rỗng."""
-    raise NotImplementedError("T3: viết nhan_dien_ma_kh")
+    return [f"KH-{m.group(1)}" for m in MAU_MA_KH.finditer(cau)]
 
 
 def quet(cau: str) -> list[tuple[str, str]]:
@@ -77,7 +81,33 @@ def do_luong(tap: list[dict], ham_quet=quet) -> dict[str, dict]:
     kết quả quét:
         {"SDT": {"tp": 8, "fp": 1, "fn": 3, "precision": 0.889, "recall": 0.727}, ...}
     precision = tp / (tp + fp), recall = tp / (tp + fn), làm tròn ba chữ số; mẫu số bằng 0 thì ghi None, không ghi 0."""
-    raise NotImplementedError("T2: viết do_luong")
+    dem: dict[str, dict[str, int]] = {}
+
+    def _lay(loai: str) -> dict[str, int]:
+        if loai not in dem:
+            dem[loai] = {"tp": 0, "fp": 0, "fn": 0}
+        return dem[loai]
+
+    for d in tap:
+        nhan = Counter((p["loai"], p["gia_tri"]) for p in d["pii"])
+        du_doan = Counter(ham_quet(d["cau"]))
+        for cap in set(nhan) | set(du_doan):
+            loai = cap[0]
+            g = nhan[cap]
+            p = du_doan[cap]
+            b = _lay(loai)
+            tp = min(g, p)
+            b["tp"] += tp
+            b["fp"] += max(0, p - g)
+            b["fn"] += max(0, g - p)
+
+    kq: dict[str, dict] = {}
+    for loai, b in dem.items():
+        tp, fp, fn = b["tp"], b["fp"], b["fn"]
+        prec = round(tp / (tp + fp), 3) if (tp + fp) > 0 else None
+        rec = round(tp / (tp + fn), 3) if (tp + fn) > 0 else None
+        kq[loai] = {"tp": tp, "fp": fp, "fn": fn, "precision": prec, "recall": rec}
+    return kq
 
 
 def quet_ner(cau: str) -> list[tuple[str, str]]:

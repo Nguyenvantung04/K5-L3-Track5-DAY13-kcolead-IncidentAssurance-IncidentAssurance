@@ -1,3 +1,35 @@
 {"vi_du": true, "cau": "Email của tôi là an.nguyen@vidu.vn, có gì báo giúp", "pii": [{"loai": "EMAIL", "gia_tri": "an.nguyen@vidu.vn"}]}
 {"vi_du": true, "cau": "Tôi là Trần Thị Bích, ở 12 ngõ Giả Định, vừa để quên ví trên xe", "pii": [{"loai": "HO_TEN", "gia_tri": "Trần Thị Bích"}, {"loai": "DIA_CHI", "gia_tri": "12 ngõ Giả Định"}]}
 {"vi_du": true, "cau": "Phí hủy chuyến sau khi tài xế đã nhận là bao nhiêu?", "pii": []}
+{"cau": "Số điện thoại liên hệ của mình là 0912345678 nhé.", "pii": [{"loai": "SDT", "gia_tri": "0912345678"}]}
+{"cau": "Gọi cho tôi qua số +84987654321 khi tài xế tới cổng.", "pii": [{"loai": "SDT", "gia_tri": "+84987654321"}]}
+{"cau": "Số máy mới của em là 0355 123 456, nhờ tổng đài cập nhật.", "pii": [{"loai": "SDT", "gia_tri": "0355 123 456"}]}
+{"cau": "Nếu không gọi được 0708111222 thì nhắn qua 0869333444 giúp tôi.", "pii": [{"loai": "SDT", "gia_tri": "0708111222"}, {"loai": "SDT", "gia_tri": "0869333444"}]}
+{"cau": "Gửi hóa đơn điện tử về hòm thư minh.le@giadinh.vn giúp anh.", "pii": [{"loai": "EMAIL", "gia_tri": "minh.le@giadinh.vn"}]}
+{"cau": "Địa chỉ email đăng ký tài khoản là hoai.pham+xe@caseco.test.", "pii": [{"loai": "EMAIL", "gia_tri": "hoai.pham+xe@caseco.test"}]}
+{"cau": "Vui lòng gửi biên bản đối soát qua mail tuan_tran@vidu.org.", "pii": [{"loai": "EMAIL", "gia_tri": "tuan_tran@vidu.org"}]}
+{"cau": "Số căn cước công dân của tôi là 001201009988.", "pii": [{"loai": "CCCD", "gia_tri": "001201009988"}]}
+{"cau": "Đối chiếu giúp CCCD 079095001234 cho hồ sơ tài xế mới.", "pii": [{"loai": "CCCD", "gia_tri": "079095001234"}]}
+{"cau": "Tôi nhập nhầm số CCCD 036098004567 trong đơn đăng ký.", "pii": [{"loai": "CCCD", "gia_tri": "036098004567"}]}
+{"cau": "Mã khách hàng của chị là KH-0108, kiểm tra giúp lịch sử cuốc.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-0108"}]}
+{"cau": "Tài khoản KH-0520 bị khóa nhầm sau sự cố tối qua.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-0520"}]}
+{"cau": "Phiếu hoàn tiền cho mã KH-0915 đã được duyệt chưa?", "pii": [{"loai": "MA_KH", "gia_tri": "KH-0915"}]}
+{"cau": "Tôi tên là Nguyễn Hoàng Nam, muốn đổi điểm đón.", "pii": [{"loai": "HO_TEN", "gia_tri": "Nguyễn Hoàng Nam"}]}
+{"cau": "Hành khách Lê Thị Thu Hà báo quên túi xách trên xe.", "pii": [{"loai": "HO_TEN", "gia_tri": "Lê Thị Thu Hà"}]}
+{"cau": "Xin chào, mình là Phạm Quốc Bảo, số 0909123123.", "pii": [{"loai": "HO_TEN", "gia_tri": "Phạm Quốc Bảo"}, {"loai": "SDT", "gia_tri": "0909123123"}]}
+{"cau": "Đón tôi tại số 45 đường Láng Hạ, quận Đống Đa nhé.", "pii": [{"loai": "DIA_CHI", "gia_tri": "45 đường Láng Hạ, quận Đống Đa"}]}
+{"cau": "Nhà tôi ở 18 hẻm 3 Nguyễn Trãi, phường Thanh Xuân Trung.", "pii": [{"loai": "DIA_CHI", "gia_tri": "18 hẻm 3 Nguyễn Trãi, phường Thanh Xuân Trung"}]}
+{"cau": "Giao hàng tới căn hộ B12 chung cư Ánh Dương, quận 7.", "pii": [{"loai": "DIA_CHI", "gia_tri": "căn hộ B12 chung cư Ánh Dương, quận 7"}]}
+{"cau": "Thẻ thanh toán số 4111 2222 3333 4444 bị trừ tiền hai lần.", "pii": [{"loai": "SO_THE", "gia_tri": "4111 2222 3333 4444"}]}
+{"cau": "Kiểm tra giúp giao dịch từ thẻ 5432109876543210 sáng nay.", "pii": [{"loai": "SO_THE", "gia_tri": "5432109876543210"}]}
+{"cau": "Anh Vũ Đức Thịnh (KH-0311) gửi phản ánh qua email thinh.vu@vidu.vn.", "pii": [{"loai": "HO_TEN", "gia_tri": "Vũ Đức Thịnh"}, {"loai": "MA_KH", "gia_tri": "KH-0311"}, {"loai": "EMAIL", "gia_tri": "thinh.vu@vidu.vn"}]}
+{"cau": "Chị Đặng Ngọc Lan, SĐT 0938456789, ở 99 đường Trần Hưng Đạo.", "pii": [{"loai": "HO_TEN", "gia_tri": "Đặng Ngọc Lan"}, {"loai": "SDT", "gia_tri": "0938456789"}, {"loai": "DIA_CHI", "gia_tri": "99 đường Trần Hưng Đạo"}]}
+{"cau": "Khách KH-0744 dùng CCCD 001199002233 để xác minh danh tính.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-0744"}, {"loai": "CCCD", "gia_tri": "001199002233"}]}
+{"cau": "Liên hệ lại số 0582444555 hoặc mail cskh.test@vidu.vn giúp mình.", "pii": [{"loai": "SDT", "gia_tri": "0582444555"}, {"loai": "EMAIL", "gia_tri": "cskh.test@vidu.vn"}]}
+{"cau": "Chính sách hoàn tiền khi hủy chuyến trước 5 phút là gì?", "pii": []}
+{"cau": "Ứng dụng đặt xe có hỗ trợ xuất hóa đơn VAT theo tháng không?", "pii": []}
+{"cau": "Giờ cao điểm buổi sáng bắt đầu từ mấy giờ đến mấy giờ?", "pii": []}
+{"cau": "Tôi muốn biết cách đổi mật khẩu trên ứng dụng di động.", "pii": []}
+{"cau": "Tài xế đi nhầm đường cao tốc thì cước phí tính thế nào?", "pii": []}
+{"cau": "Chuyến đi hoàn thành xong bao lâu thì nhận được điểm thưởng?", "pii": []}
+{"cau": "Số đường dây nóng 19001234 có hoạt động vào cuối tuần không?", "pii": []}

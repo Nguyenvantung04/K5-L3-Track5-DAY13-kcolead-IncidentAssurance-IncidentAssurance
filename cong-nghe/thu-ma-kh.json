@@ -1,3 +1,14 @@
 [
-  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]}
+  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]},
+  {"cau": "Khách hàng kh-0123 vừa gửi yêu cầu hoàn tiền.", "mong_doi": ["KH-0123"]},
+  {"cau": "Tra giúp hồ sơ KH0456 và KH 0789 nhé.", "mong_doi": ["KH-0456", "KH-0789"]},
+  {"cau": "Mã khách KH-0000 cần kiểm tra lại hóa đơn.", "mong_doi": ["KH-0000"]},
+  {"cau": "Đơn khiếu nại từ tài khoản kh 9999 đã được tiếp nhận.", "mong_doi": ["KH-9999"]},
+  {"cau": "Nhắc lại mã KH-0204 (không phải KH-0205) giúp mình.", "mong_doi": ["KH-0204", "KH-0205"]},
+  {"cau": "Liên hệ chủ thẻ KH-0812 qua tổng đài.", "mong_doi": ["KH-0812"]},
+  {"cau": "Số tham chiếu KH-12345 không phải mã khách hàng 4 số.", "mong_doi": []},
+  {"cau": "Mã nội bộ KH-123 bị thiếu một chữ số.", "mong_doi": []},
+  {"cau": "Ký hiệu AKH-0001 thuộc danh mục linh kiện khác.", "mong_doi": []},
+  {"cau": "Mã sản phẩm KH-0001B không hợp lệ cho khách hàng.", "mong_doi": []},
+  {"cau": "Hôm nay trời mưa, phí cước chuyến đi có tăng không?", "mong_doi": []}
 ]
