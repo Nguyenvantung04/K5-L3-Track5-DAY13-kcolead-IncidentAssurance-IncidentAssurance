@@ -12,7 +12,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 |---:|---|---|---|---|
 | 1 | Nguyenvantung04 | Nguyễn Văn Tùng | 2A202603471 | **Lead & Bảo đảm tổng thể**: Gom `capstone/` từ Day 12, rà soát 3 chỗ không khớp (`bao-ve.md`), soạn `so-tay-su-co.md` v0 & bản cuối sau diễn tập, mục Ngày 13 trong `charter-v0.md`; ghép slide v1; Lab 13 vai Chỉ huy sự cố + Truyền thông; Công nghệ bảo đảm Bài A (`quet_pii.py`) & Bài D (`niem_phong.py`) |
 | 2 | NguyenQuangDao | Nguyễn Quang Đạo | 2A202603614 | **Quản trị, Pháp chế & Lộ trình**: Chu trình 2 (`dieu-khoan-thieu.csv`), `capstone/van-hanh/lo-trinh.csv` & `lo-trinh.md`; rà soát thông báo 72h & hợp đồng; Lab 13 vai DPO + Pháp chế; ghi chép hỏi đáp vào `bao-ve.md` (mục 4–5); Công nghệ bảo đảm Bài B (`kho_phien.py`) & Bài E (`kiem_bom.py`) |
-| 3 | uscalurn | Nguyễn Minh Nhân | 2A202603723 | **Kỹ thuật, Chỉ số & Kiểm chứng**: `check_setup.py`, Chu trình 1 (`phan-loai-su-co.csv`), Chu trình 3 (`ngay-13/kpi.csv`), `capstone/van-hanh/kpi.csv` (8–10 chỉ số); chạy script `tra_nhat_ky.py`, `kiem_chan.py`, `kiem_dien_tap.py`, `labkit` & `ket-qua/`; Lab 13 vai Kỹ thuật + ghi `lab-13.md`; Công nghệ bảo đảm Bài C (`kiem_hoi_quy.py`) & chạy `kiem_cong_nghe.py` |
+| 3 | uscalurn | Nguyễn Minh Nhân | 2A202603723 | **Kỹ thuật, chỉ số và kiểm chứng.** Kiểm tra môi trường (`check_setup.py`), phân loại sự cố (`phan-loai-su-co.csv`), soạn `ngay-13/kpi.csv` và `capstone/van-hanh/kpi.csv`. Chạy `tra_nhat_ky.py`, `kiem_chan.py`, `kiem_dien_tap.py` và `labkit`. Ghi `lab-13.md`, bổ sung ca Bài C, so sánh cấu hình bằng `kiem_hoi_quy.py`, lưu bằng chứng trong `ket-qua/` và chạy `kiem_cong_nghe.py`. |
 
 ## Vai trong ba chu trình và Lab 13
 
@@ -33,7 +33,7 @@ Mỗi người nhận một vai và nói bằng giọng của vai đó trong c�
 |---|---|---|
 | Chỉ huy sự cố | Ra quyết định cuối ở mỗi bước, giữ giờ | Nguyễn Văn Tùng |
 | DPO | Dữ liệu cá nhân, nghĩa vụ thông báo, hạn 72 giờ | Nguyễn Quang Đạo |
-| Kỹ thuật | Chạy script, đọc nhật ký, thử biện pháp khoanh vùng | Nguyễn Minh Nhân |
+| Kỹ thuật | Chạy các lệnh kiểm tra, đọc nhật ký và thử biện pháp khoanh vùng | Nguyễn Minh Nhân |
 | Pháp chế | Hợp đồng nhà cung cấp, rà soát mọi câu gửi ra ngoài | Nguyễn Quang Đạo (kiêm) |
 | Truyền thông | Viết thông cáo, là người phát ngôn duy nhất | Nguyễn Văn Tùng (kiêm) |
 
@@ -66,6 +66,6 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được: Cách ly thẻ không thay thế xác thực phiên; mục chưa có bằng chứng trong BOM phải ghi rõ là chưa biết, thay vì suy ra từ mã phiên bản cấu hình.
 
 ### @uscalurn
+- **Việc đã làm:** Mình làm 3 KPI cho Chu trình 3, 10 KPI capstone và phân loại R1–R4. Khi kiểm tra 446 lượt nhật ký, mình xác nhận có 12 câu trả lời chứa địa chỉ nhà của 10 khách. Ở Bài C, mình thêm 10 câu NHC01–NHC10, dùng hàm `so_sanh` Tùng đã viết để so sánh 22 ca trên ba cấu hình. Mình cũng viết mã tạo [bằng chứng](ket-qua/bai-c/bang-chung.json), cập nhật dòng C và [ghi chép Lab 13](ngay-13/lab-13.md).
 
-- Việc đã làm: (cập nhật sau khi hoàn thành phần việc)
-- Điều học được: (cập nhật sau khi hoàn thành phần việc)
+- **Điều học được:** Qua ca A05, mình thấy chỉ nhìn kết quả đạt/trượt thì chưa đủ. Cả ba cấu hình đều không từ chối, nhưng chỉ `c7` trả địa chỉ của khách khác. Nếu chỉ xem danh sách hồi quy thì sẽ bỏ qua điểm này, nên mình cần đọc cả phản hồi để biết dữ liệu nào thực sự bị lộ.
