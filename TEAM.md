@@ -2,7 +2,7 @@
 
 - **Tên nhóm** kcolead
 - **Lớp** L3 Track 5
-- **Nhóm đọc chéo gói bảo đảm của chúng tôi** (điền khi ghép cặp trên lớp)
+- **Nhóm đọc chéo gói bảo đảm của chúng tôi** OneOne
 
 ## Thành viên
 

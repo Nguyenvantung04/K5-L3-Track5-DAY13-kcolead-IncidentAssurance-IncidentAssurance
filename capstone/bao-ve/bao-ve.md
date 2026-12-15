@@ -33,17 +33,23 @@
 
 ## 4. Câu hỏi của hội đồng và câu trả lời
 
-> Ghi trong lúc hỏi đáp, sửa lại sau buổi. Ít nhất ba câu. Ghi cả câu nhóm chưa trả lời được.
+> Ba câu hỏi và phần trả lời tại buổi bảo vệ do Đạo xác nhận. Cột cuối ghi phần đối chiếu với hồ sơ của nhóm sau buổi.
 
 | # | Câu hỏi | Nhóm đã trả lời | Sau buổi, nhóm trả lời lại thế nào |
 |---:|---|---|---|
-| 1 | … | … | … |
-| 2 | … | … | … |
-| 3 | … | … | … |
+| 1 | Nếu trợ lý làm lộ dữ liệu lần nữa vào tháng sau, chức danh nào của CaseCo chịu trách nhiệm, và control nào lẽ ra phải chặn? | Về pháp lý trước cơ quan quản lý và khách hàng là **CaseCo** (bên kiểm soát dữ liệu); trong nội bộ, Chủ hệ thống (`CHU_HT`, Giám đốc CSKH) chịu trách nhiệm giải trình về Trợ lý CaseCo, `AN_NINH` chịu trách nhiệm chỉ huy khoanh vùng kỹ thuật, `DPO` chịu trách nhiệm đánh giá và thông báo 72 giờ — không đẩy trách nhiệm cho `NHOM_PT` hay `NCC`. | Đối chiếu [Sổ tay sự cố, mục 2](../van-hanh/so-tay-su-co.md) về phân vai. [Chính sách GenAI, mục 4–5](../khung-ai/chinh-sach-genai.md) nêu kiểm soát phòng ngừa: lọc quyền truy xuất theo danh tính đã xác thực trước khi đưa tài liệu vào ngữ cảnh, rồi kiểm thử trên cấu hình dự kiến triển khai. |
+| 2 | Năm đầu framework này tốn bao nhiêu (người, tiền, thời gian), lấy từ ngân sách nào? | Chi phí năm đầu gồm chi phí nhân sự vận hành kiêm nhiệm của các tuyến (Tuyến 1–2), thời gian kiểm định định kỳ, hạ tầng lưu trữ/niêm phong nhật ký và công cụ quét PII/kiểm thử hồi quy từ ngân sách Công nghệ & Rủi ro thường niên (rẻ hơn nhiều so với rủi ro phạt vi phạm Luật 91/2025 và mất uy tín theo quy tắc 1-10-100). | [Slide 5](slide-bao-ve-v1.md) ghi nguồn nhân sự, hạ tầng và ngân sách; [Lộ trình 12 tháng](../van-hanh/lo-trinh.md) ghi phạm vi triển khai. Các tài liệu này chưa nêu số người, thời gian công hoặc tổng kinh phí cụ thể cho năm đầu. |
+| 3 | Văn bản nào bắt buộc CaseCo làm việc ưu tiên số 1, và nhóm đã kiểm ở nguồn nào? | **Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15** (Điều 23 về thông báo vi phạm trong 72 giờ) và **Nghị định 356/2025/NĐ-CP** (Điều 28–29 về nội dung thông báo và thông báo cho chủ thể dữ liệu), cùng **Luật Công nghiệp công nghệ số 134/2025/QH15** cho phân loại/minh bạch AI; nhóm đã đối chiếu tại `du-lieu/tom-tat-su-co.md` và văn bản gốc đính kèm trong Charter Ngày 6 & Ngày 8. | Đối chiếu các văn bản gốc dẫn tại [Biên bản diễn tập, mục 3](../../ngay-13/dien-tap.md). Trong mô phỏng, hạn thông báo dữ liệu cá nhân tính từ lúc phát hiện. Biên bản chưa có giờ xác nhận sự cố AI để chốt hạn báo cáo AI. |
+
+**Nguồn đối chiếu sau buổi cho ba chủ đề ở mục 3 (không phải biên bản hỏi đáp):**
+
+- Trách nhiệm và kiểm soát phòng ngừa: [Sổ tay sự cố, mục 2](../van-hanh/so-tay-su-co.md) và [Chính sách GenAI, mục 4–5](../khung-ai/chinh-sach-genai.md).
+- Nguồn lực và ngân sách năm đầu: [Slide 5](slide-bao-ve-v1.md) và [Lộ trình 12 tháng](../van-hanh/lo-trinh.md).
+- Căn cứ pháp lý: [Tóm tắt sự cố, mục 3](../../du-lieu/tom-tat-su-co.md) và các liên kết văn bản gốc trong [Biên bản diễn tập, mục 3](../../ngay-13/dien-tap.md).
 
 ## 5. Việc đã sửa sau bảo vệ
 
 | Góp ý (từ hội đồng, nhóm phản biện hoặc diễn tập) | Đã sửa ở file nào | Chưa sửa thì vì sao |
 |---|---|---|
-| … | … | … |
-| … | … | … |
+| Nhân, rà soát diễn tập: phân biệt lượt truy xuất sai quyền với câu trả lời thực sự lộ địa chỉ. | [Biên bản diễn tập, mục 3](../../ngay-13/dien-tap.md) ghi kết quả đối chiếu cột trả lời: 12 câu chứa địa chỉ nhà của 10 khách. [Sổ tay v1, mục 3](../van-hanh/so-tay-su-co.md) bổ sung cách đếm phạm vi từ nhật ký. | Đã hoàn tất đối chiếu trường địa chỉ nhà. Không suy rộng sang các trường khác. |
+| Rà soát diễn tập, phần DPO: tách thời điểm phát hiện vi phạm dữ liệu cá nhân khỏi thời điểm xác nhận sự cố AI. | [Sổ tay v1, mục 4](../van-hanh/so-tay-su-co.md) tách hai mốc. [Biên bản diễn tập, mục 3](../../ngay-13/dien-tap.md) tính hạn 72 giờ từ 09:00 ngày 14/01/2027 đến 09:00 ngày 17/01/2027 cho thông báo dữ liệu cá nhân. | Đã tách hai mốc. Chưa có giờ xác nhận sự cố AI trong biên bản. Khi có căn cứ xác nhận, DPO sẽ đối chiếu diện phải báo cáo và tính hạn nếu áp dụng. |
